@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "columns": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Columns to keep, in this order, or to drop if exclude is true. Empty keeps every column."
+    },
+    "exclude": {
+      "type": "boolean",
+      "description": "Drop the listed columns instead of keeping them."
+    },
+    "distinct": {
+      "type": "boolean",
+      "description": "Keep only distinct rows of the selection."
+    }
+  },
+  "required": ["columns", "exclude", "distinct"],
+  "additionalProperties": false
+}

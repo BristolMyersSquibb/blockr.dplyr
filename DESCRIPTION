@@ -34,29 +34,17 @@ License: GPL (>= 3)
 Depends:
     R (>= 4.1.0)
 Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
+Roxygen: list(markdown = TRUE, roclets = c("collate", "namespace", "rd",
+    "blockr.core::block_registration_roclet"))
 Remotes:
-    BristolMyersSquibb/blockr.core,
-    BristolMyersSquibb/blockr.ui,
-    nbenn/reactives
+    BristolMyersSquibb/blockr.core@js-state,
+    BristolMyersSquibb/blockr.ui@js-state
 Imports:
-    shiny,
-    blockr.core (>= 0.1.2),
-    blockr.ui,
-    dplyr,
-    tidyr,
-    htmltools,
-    jsonlite,
-    rlang,
-    utils
+    blockr.core (>= 0.2.0),
+    dplyr
 Suggests:
-    chromote,
-    DT,
-    reactives,
-    shinytest2,
-    testthat (>= 3.0.0),
-    withr
+    testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Config/Needs/lint: shinytest2
+Config/roxygen2/version: 8.1.0

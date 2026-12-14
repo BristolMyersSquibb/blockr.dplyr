@@ -1,0 +1,16 @@
+@import "./legacy-ui.css";
+
+.sb-card {
+  overflow: visible;
+  position: relative;
+}
+
+.sb-picker-wrap {
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.sb-options {
+  min-height: 30px;
+  padding: 3px 0;
+}

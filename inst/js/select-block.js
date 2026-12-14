@@ -1,158 +1,81 @@
 // @ts-check
 /**
- * SelectBlock — JS-driven column select block input binding.
- *
- * Multi-select column picker with reorderable tags, plus exclude and
- * distinct checkboxes (design-system rule: data options are checkboxes).
- * Submits immediately on any change.
- *
- * Depends on: blockr-core.js, blockr-select.js
+ * The UI of the select block, drawn with the vanilla widgets of main
+ * blockr.ui (legacy-ui.js): a reorderable multi-select of columns and two
+ * checkboxes. Each widget is tied to its state arg by core's bind(), which
+ * submits what the user picks and redraws the widget on a change it did not
+ * make, such as undo or the assistant.
  */
-(() => {
-  'use strict';
+import { bind, follow } from "@blockr/core/binding";
+import Blockr from "./legacy-ui.js";
 
-  /**
-   * Select-block state, mirroring make_select_expr() in R/expr-builders.R.
-   * @typedef {Object} SelectBlockState
-   * @property {string[]} [columns]
-   * @property {boolean} [exclude]
-   * @property {boolean} [distinct]
-   */
+export const api = 1;
 
-  class SelectBlock {
-    /** @param {HTMLElement} el */
-    constructor(el) {
-      this.el = el;
-      /** @type {string[]} */
-      this.columns = [];
-      this.exclude = false;
-      this.distinct = false;
-      /** @type {string[]} */
-      this.columnNames = [];
-      /** @type {Array<{value: string, label: string}>} */
-      this.columnOptions = [];
-      /** @type {Record<string, BlockrColumnSummary>} */
-      this.columnMeta = {};
-      /** @type {((value: boolean) => void) | null} */
-      this._callback = null;
-      this._submitted = false;
-      /** @type {BlockrSelectMultiHandle | null} */
-      this._multiSelect = null;
-      /** @type {BlockrCheckboxHandle | null} */
-      this._excludeBox = null;
-      /** @type {BlockrCheckboxHandle | null} */
-      this._distinctBox = null;
+/** @type {import("@blockr/core").BlockModule<{ columns: string[]; exclude: boolean; distinct: boolean }>} */
+export default {
+  render({ el, host }) {
+    const card = document.createElement("div");
+    card.className = "sb-card";
+    const pickerWrap = document.createElement("div");
+    pickerWrap.className = "sb-picker-wrap";
+    card.appendChild(pickerWrap);
+    el.replaceChildren(card);
 
-      this._buildDOM();
-    }
+    // The columns the input offers, from the request `columns`, and the ones
+    // the state picks, which the select shows even before the offer arrives.
+    /** @type {Array<{ value: string, label: string }>} */
+    let options = [];
+    /** @type {string[]} */
+    let shown = [];
 
-    _buildDOM() {
-      this.card = document.createElement('div');
-      this.card.className = 'sb-card';
-      this.el.appendChild(this.card);
+    const select = Blockr.Select.multi(pickerWrap, {
+      bordered: true,
+      options,
+      selected: [],
+      placeholder: "Select columns…",
+      reorderable: true,
+      onChange: (/** @type {string[]} */ picked) => {
+        shown = picked.slice();
+        void columns.commit(shown);
+      },
+    });
 
-      // Column picker
-      const pickerWrap = document.createElement('div');
-      pickerWrap.className = 'sb-picker-wrap';
-      this.card.appendChild(pickerWrap);
+    const columns = bind(host, "columns", (value) => {
+      shown = Array.isArray(value) ? value.map(String) : [];
+      Blockr.reconcileColumns(select, options, shown);
+    });
 
-      this._multiSelect = /** @type {BlockrSelectStatic} */ (Blockr.Select).multi(pickerWrap, {
-        bordered: true,
-        options: this.columnOptions,
-        selected: [],
-        placeholder: 'Select columns\u2026',
-        reorderable: true,
-        onChange: (selected) => {
-          this.columns = selected;
-          this._submit();
-        }
+    const optionBar = document.createElement("div");
+    optionBar.className = "blockr-checkbox-row sb-options";
+    card.appendChild(optionBar);
+
+    /** @param {"exclude" | "distinct"} key @param {string} label */
+    const checkbox = (key, label) => {
+      /** @type {import("@blockr/core/binding").Binding | undefined} */
+      let binding;
+      const box = Blockr.checkbox(label, false, (/** @type {boolean} */ checked) => {
+        void binding?.commit(checked);
       });
+      binding = bind(host, key, (value) => box.set(value === true));
+      optionBar.appendChild(box.el);
+      return binding;
+    };
+    const exclude = checkbox("exclude", "Exclude selected");
+    const distinct = checkbox("distinct", "Distinct rows");
 
-      // Option bar: exclude + distinct checkboxes (boolean data options)
-      const optionBar = document.createElement('div');
-      optionBar.className = 'blockr-checkbox-row sb-options';
+    const offer = follow(host, "columns", {
+      answer(answer) {
+        options = Array.isArray(answer)
+          ? answer.map((/** @type {any} */ col) => ({ value: String(col.name), label: String(col.label ?? "") }))
+          : [];
+        Blockr.reconcileColumns(select, options, shown);
+      },
+    });
 
-      this._excludeBox = Blockr.checkbox('Exclude selected', this.exclude, (checked) => {
-        this.exclude = checked;
-        this._submit();
-      });
-      optionBar.appendChild(this._excludeBox.el);
-
-      this._distinctBox = Blockr.checkbox('Distinct rows', this.distinct, (checked) => {
-        this.distinct = checked;
-        this._submit();
-      });
-      optionBar.appendChild(this._distinctBox.el);
-
-      this.card.appendChild(optionBar);
-    }
-
-    /** @returns {SelectBlockState} */
-    _compose() {
-      return {
-        columns: this.columns.slice(),
-        exclude: this.exclude,
-        distinct: this.distinct
-      };
-    }
-
-    _submit() {
-      this._submitted = true;
-      this._callback?.(true);
-    }
-
-    getValue() {
-      if (!this._submitted) return null;
-      return this._compose();
-    }
-
-    /**
-     * @param {SelectBlockState | null | undefined} state
-     * @param {boolean} [silent]
-     */
-    setState(state, silent) {
-      this.columns = (state?.columns || []).slice();
-      this.exclude = !!state?.exclude;
-      this.distinct = !!state?.distinct;
-
-      /** @type {BlockrCheckboxHandle} */ (this._excludeBox).set(this.exclude);
-      /** @type {BlockrCheckboxHandle} */ (this._distinctBox).set(this.distinct);
-
-      if (this._multiSelect) {
-        // The block owns `columns`; the widget only shows them. setOptions()
-        // would drop the ones the current option list does not carry, which on
-        // a restore is all of them (state arrives before the first column
-        // push).
-        Blockr.reconcileColumns(this._multiSelect, this.columnOptions, this.columns);
-      }
-    }
-
-    /** @param {BlockrColumnSummary[] | null | undefined} meta */
-    updateColumns(meta) {
-      this.columnMeta = {};
-      this.columnNames = [];
-      this.columnOptions = [];
-      for (const col of (meta || [])) {
-        this.columnMeta[col.name] = col;
-        this.columnNames.push(col.name);
-        this.columnOptions.push({ value: col.name, label: col.label || '' });
-      }
-      if (this._multiSelect) {
-        this.columns = Blockr.reconcileColumns(
-          this._multiSelect, this.columnOptions, this.columns
-        );
-      }
-    }
-  }
-
-  // --- Shiny wiring (binding + message handlers via shared factory) ---
-
-  Blockr.registerBlock({
-    name: 'select',
-    Block: SelectBlock,
-    messages: {
-      'select-columns': (block, msg) => block.updateColumns(msg.columns),
-      'select-block-update': (block, msg) => block.setState(msg.state)
-    }
-  });
-})();
+    return () => {
+      offer.release();
+      for (const b of [columns, exclude, distinct]) b.release();
+      select.destroy?.();
+    };
+  },
+};
