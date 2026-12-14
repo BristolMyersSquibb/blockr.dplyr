@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "col": {
+      "type": "string",
+      "description": "Name of the new column."
+    },
+    "cols": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Columns to paste together."
+    },
+    "sep": {
+      "type": "string",
+      "description": "Separator between the values."
+    },
+    "remove": {
+      "type": "boolean",
+      "description": "Remove the input columns."
+    },
+    "na_rm": {
+      "type": "boolean",
+      "description": "Drop missing values before pasting."
+    }
+  },
+  "required": [
+    "col",
+    "cols",
+    "sep",
+    "remove",
+    "na_rm"
+  ],
+  "additionalProperties": false
+}

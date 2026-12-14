@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "cols": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Columns to pivot into rows."
+    },
+    "names_to": {
+      "type": "string",
+      "description": "Name of the new column that holds the column names."
+    },
+    "values_to": {
+      "type": "string",
+      "description": "Name of the new column that holds the values."
+    },
+    "values_drop_na": {
+      "type": "boolean",
+      "description": "Drop rows with missing values."
+    },
+    "names_prefix": {
+      "type": "string",
+      "description": "Regular expression stripped from the start of the names."
+    }
+  },
+  "required": [
+    "cols",
+    "names_to",
+    "values_to",
+    "values_drop_na",
+    "names_prefix"
+  ],
+  "additionalProperties": false
+}

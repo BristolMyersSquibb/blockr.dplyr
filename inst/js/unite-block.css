@@ -1,0 +1,65 @@
+@import "./legacy-ui.css";
+
+/* UniteBlock — unite block specific styles */
+/* Shared row/pill styles come from blockr-blocks.css */
+
+.unite-block-container { width: 100%; }
+
+.ub-card {
+  overflow: visible;
+  position: relative;
+}
+
+/* Input row */
+.ub-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ub-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.ub-field-narrow {
+  flex: 0 0 80px;
+  min-width: 60px;
+}
+
+.ub-text-input {
+  width: 100%;
+  height: 30px;
+  padding: 4px 10px;
+  font-size: var(--blockr-font-size-base);
+  background: var(--blockr-color-bg-field);
+  border: 1px solid var(--blockr-color-border-default);
+  border-radius: 6px;
+  color: var(--blockr-color-text-default);
+  box-sizing: border-box;
+}
+
+.ub-text-input:focus {
+  outline: none;
+  border-color: var(--blockr-color-border-accent);
+  box-shadow: var(--blockr-focus-ring);
+}
+
+.ub-text-input::placeholder {
+  color: var(--blockr-color-text-muted);
+}
+
+/* Column picker wrapper */
+.ub-picker-wrap {
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+/* Gear button and popover styles are in blockr-blocks.css (shared) */
+
+/* Option checkboxes below the picker */
+.ub-options {
+  min-height: 30px;
+  padding: 3px 0;
+}

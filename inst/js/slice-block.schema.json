@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "head",
+        "tail",
+        "min",
+        "max",
+        "sample",
+        "custom"
+      ],
+      "description": "Which rows: head, tail, min or max of order_by, a sample, or custom rows."
+    },
+    "n": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of rows."
+    },
+    "prop": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Proportion of rows, in place of n."
+    },
+    "order_by": {
+      "type": "string",
+      "description": "Column to rank by, for min and max."
+    },
+    "with_ties": {
+      "type": "boolean",
+      "description": "Keep all rows tied at the cutoff, for min and max."
+    },
+    "weight_by": {
+      "type": "string",
+      "description": "Column of weights, for sample."
+    },
+    "replace": {
+      "type": "boolean",
+      "description": "Sample with replacement."
+    },
+    "rows": {
+      "type": "string",
+      "description": "Row positions as an R expression, such as 1:5, for custom."
+    },
+    "by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Grouping columns, to slice within each group."
+    }
+  },
+  "required": [
+    "type",
+    "n",
+    "order_by",
+    "with_ties",
+    "weight_by",
+    "replace",
+    "rows",
+    "by"
+  ],
+  "additionalProperties": false
+}

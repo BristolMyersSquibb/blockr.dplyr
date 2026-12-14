@@ -1,0 +1,78 @@
+@import "./legacy-ui.css";
+
+/* SummarizeBlock — summarize block specific styles */
+/* Shared row/pill/confirm styles come from blockr-blocks.css */
+
+.summarize-block-container { width: 100%; }
+
+.smb-card { overflow: visible; }
+
+/* --- Name input — plain text field, left side with separator --- */
+.smb-name-input {
+  flex: 1;
+  min-width: 60px;
+  height: 30px;
+  padding: 4px 8px;
+  font-size: var(--blockr-font-size-base);
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--blockr-color-border-default);
+  color: var(--blockr-color-text-default);
+  outline: none;
+}
+
+.smb-name-input::placeholder {
+  color: var(--blockr-color-text-muted);
+}
+
+/* --- Equals sign --- */
+.smb-eq-sign {
+  color: var(--blockr-color-text-muted);
+  font-size: 13px;
+  padding: 0 2px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* --- "of" label between func and col --- */
+.smb-of-label {
+  color: var(--blockr-color-text-muted);
+  font-size: var(--blockr-font-size-base);
+  flex-shrink: 0;
+  padding: 0 2px;
+  user-select: none;
+}
+
+/* --- Function selectize wrapper --- */
+.smb-func-wrap {
+  flex: 1;
+  min-width: 80px;
+  border-right: 1px solid var(--blockr-color-border-default);
+  padding-right: 8px;
+}
+
+/* --- Column selectize wrapper --- */
+.smb-col-wrap {
+  flex: 1;
+  min-width: 80px;
+}
+
+/* --- Expression row code area --- */
+.smb-row-expr .smb-expr-code {
+  flex: 1;
+  min-width: 0;
+}
+
+/* --- Group by section --- */
+/* Group by: a field with its label above it (design system, field labels). */
+.smb-by-section {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+}
+
+.smb-by-wrap {
+  flex: 1;
+  min-width: 0;
+}

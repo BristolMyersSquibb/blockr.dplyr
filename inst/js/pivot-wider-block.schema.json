@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "names_from": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Columns whose values become the new column names."
+    },
+    "values_from": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Columns whose values fill the new columns."
+    },
+    "id_cols": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Columns that identify each row, empty for the remaining columns."
+    },
+    "values_fill": {
+      "description": "Value that fills missing cells."
+    },
+    "names_sep": {
+      "type": "string",
+      "description": "Separator joining the names from several columns."
+    },
+    "names_prefix": {
+      "type": "string",
+      "description": "Prefix of every new column name."
+    },
+    "values_fn": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Function, such as mean or sum, that aggregates duplicate cells."
+    }
+  },
+  "required": [
+    "names_from",
+    "values_from",
+    "id_cols",
+    "names_sep",
+    "names_prefix"
+  ],
+  "additionalProperties": false
+}

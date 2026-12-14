@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "mutations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "expr": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "expr"
+        ]
+      },
+      "description": "New or changed columns, each a name and an R expression as a string."
+    },
+    "by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Grouping columns. Group here, not with group_by() in an expression."
+    }
+  },
+  "required": [
+    "mutations",
+    "by"
+  ],
+  "additionalProperties": false
+}

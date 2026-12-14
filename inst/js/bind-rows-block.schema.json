@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id_name": {
+      "type": "string",
+      "description": "Name of a column that says which input each row came from, empty for none."
+    }
+  },
+  "required": [
+    "id_name"
+  ],
+  "additionalProperties": false
+}

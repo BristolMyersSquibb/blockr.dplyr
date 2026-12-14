@@ -3580,10 +3580,4 @@ Blockr.dropdown = (() => {
   };
 })();
 }
-// ---- from blockr.dplyr's blockr-core.js
-Blockr.reconcileColumns = (select, options, columns) => {
-  const cols = (columns || []).slice();
-  select.updateOptions(options, cols);
-  return cols;
-};
 export default window.Blockr;

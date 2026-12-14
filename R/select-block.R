@@ -1,3 +1,4 @@
+#' @include js-block.R
 #' @rdname new_select_block
 #' @format NULL
 #' @export
@@ -31,7 +32,7 @@ select_block <- blockr.core::new_block_class(
     }
   },
   ui = blockr.core::js_module("js/select-block.js"),
-  requests = list(columns = function(data) column_meta(data)),
+  requests = list(columns = column_request),
   output = blockr.core::table_output
 )
 
@@ -51,14 +52,3 @@ select_block <- blockr.core::new_block_class(
 #' @blockKeywords select, columns, drop, reorder, distinct
 #' @export
 new_select_block <- blockr.core::block_constructor(select_block)
-
-# The columns of a data frame with their labels, for the column pickers.
-column_meta <- function(df) {
-  lapply(colnames(df), function(col) {
-    lbl <- attr(df[[col]], "label")
-    list(
-      name = col,
-      label = if (is.character(lbl) && length(lbl) == 1L && !is.na(lbl)) lbl else ""
-    )
-  })
-}

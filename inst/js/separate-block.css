@@ -1,0 +1,65 @@
+@import "./legacy-ui.css";
+
+/* SeparateBlock — separate block specific styles */
+/* Shared row/pill styles come from blockr-blocks.css */
+
+.separate-block-container { width: 100%; }
+
+.spb-card {
+  overflow: visible;
+  position: relative;
+}
+
+/* Column picker wrapper */
+.spb-col-wrap {
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+/* Input row */
+.spb-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.spb-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.spb-field-narrow {
+  flex: 0 0 140px;
+  min-width: 100px;
+}
+
+.spb-text-input {
+  width: 100%;
+  height: 30px;
+  padding: 4px 10px;
+  font-size: var(--blockr-font-size-base);
+  background: var(--blockr-color-bg-field);
+  border: 1px solid var(--blockr-color-border-default);
+  border-radius: 6px;
+  color: var(--blockr-color-text-default);
+  box-sizing: border-box;
+}
+
+.spb-text-input:focus {
+  outline: none;
+  border-color: var(--blockr-color-border-accent);
+  box-shadow: var(--blockr-focus-ring);
+}
+
+.spb-text-input::placeholder {
+  color: var(--blockr-color-text-muted);
+}
+
+/* Gear button and popover styles are in blockr-blocks.css (shared) */
+
+/* Option checkboxes below the inputs */
+.spb-options {
+  min-height: 30px;
+  padding: 3px 0;
+}

@@ -41,10 +41,33 @@ Remotes:
     BristolMyersSquibb/blockr.ui@js-state
 Imports:
     blockr.core (>= 0.2.0),
-    dplyr
+    dplyr,
+    rlang,
+    stats,
+    tidyr,
+    utils
 Suggests:
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Config/Needs/lint: shinytest2
 Config/roxygen2/version: 8.1.0
+Collate: 
+    'expr-builders.R'
+    'js-block.R'
+    'arrange-block.R'
+    'bind-cols-block.R'
+    'bind-rows-block.R'
+    'filter-block.R'
+    'join-block.R'
+    'mutate-block.R'
+    'pivot-longer-block.R'
+    'pivot-wider-block.R'
+    'pkg.R'
+    'rename-block.R'
+    'select-block.R'
+    'separate-block.R'
+    'slice-block.R'
+    'summarize-block.R'
+    'unite-block.R'
+    'zzz.R'

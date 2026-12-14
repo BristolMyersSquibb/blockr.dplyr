@@ -7,7 +7,7 @@
  * make, such as undo or the assistant.
  */
 import { bind, follow } from "@blockr/core/binding";
-import Blockr from "./legacy-ui.js";
+import Blockr from "./block-module.js";
 
 export const api = 1;
 

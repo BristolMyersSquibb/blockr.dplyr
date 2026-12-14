@@ -28,12 +28,6 @@ js <- c(
   unlist(lapply(js_files, function(f) {
     c(paste0("// ---- ", f), "{", show(file.path("inst/assets/js", f)), "}")
   })),
-  "// ---- from blockr.dplyr's blockr-core.js",
-  "Blockr.reconcileColumns = (select, options, columns) => {",
-  "  const cols = (columns || []).slice();",
-  "  select.updateOptions(options, cols);",
-  "  return cols;",
-  "};",
   "export default window.Blockr;"
 )
 writeLines(js, "inst/js/legacy-ui.js")

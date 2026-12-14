@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "column": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          }
+        },
+        "required": [
+          "column",
+          "direction"
+        ]
+      },
+      "description": "Columns to sort by, in order, each with a direction of asc or desc."
+    }
+  },
+  "required": [
+    "columns"
+  ],
+  "additionalProperties": false
+}

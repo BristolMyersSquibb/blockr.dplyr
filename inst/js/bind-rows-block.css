@@ -1,0 +1,34 @@
+@import "./legacy-ui.css";
+
+/* BindRowsBlock — bind rows block specific styles */
+/* Shared row/pill styles come from blockr-blocks.css */
+
+.bind-rows-block-container { width: 100%; }
+
+.brb-card { overflow: visible; }
+
+.brb-field {
+  width: 100%;
+}
+
+.brb-text-input {
+  width: 100%;
+  height: 30px;
+  padding: 4px 10px;
+  font-size: var(--blockr-font-size-base);
+  background: var(--blockr-color-bg-field);
+  border: 1px solid var(--blockr-color-border-default);
+  border-radius: 6px;
+  color: var(--blockr-color-text-default);
+  box-sizing: border-box;
+}
+
+.brb-text-input:focus {
+  outline: none;
+  border-color: var(--blockr-color-border-accent);
+  box-shadow: var(--blockr-focus-ring);
+}
+
+.brb-text-input::placeholder {
+  color: var(--blockr-color-text-muted);
+}
