@@ -26,3 +26,18 @@ test_that("all expected blocks are registered", {
     expect_true(nm %in% block_ctors, info = paste(nm, "not found in registry"))
   }
 })
+
+test_that("filter_block preserve_order description matches TRUE behavior", {
+  blocks <- blockr.core::available_blocks()
+  idx <- which(vapply(
+    blocks,
+    function(b) identical(attr(b, "ctor_name"), "new_filter_block"),
+    logical(1)
+  ))
+  expect_length(idx, 1L)
+
+  desc <- attr(blocks[[idx]], "arguments")[["preserve_order"]][["description"]]
+  expect_type(desc, "character")
+  expect_false(grepl("when true,\\s*keep the original", desc, ignore.case = TRUE))
+  expect_match(desc, "when true,.*(picked|matched)", ignore.case = TRUE)
+})

@@ -452,9 +452,10 @@ register_dplyr_blocks <- function() {
         ),
         preserve_order = new_arg_spec(
           paste0(
-            "Boolean -- when true, keep the ",
-            "original row order rather than ",
-            "reordering"
+            "Boolean -- when true, return rows ",
+            "in the order their values were ",
+            "picked rather than the original ",
+            "row order"
           ),
           example = FALSE,
           type = arg_boolean()
